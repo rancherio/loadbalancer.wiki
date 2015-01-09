@@ -6,6 +6,8 @@ References
 ----------
 [Feature: Load Balancer Service](https://github.com/rancherio/rancher/issues/28)
 
+
+
 Use cases
 -----------
 
@@ -26,14 +28,14 @@ Request fields:
 Request fields:
 * name (String, required)
 * hostId (Long, required)
-* health
+* health (optional)
 * loadbalancertargets (optional)
 * loadbalancerpolicies (optional)
 
 Response fields:
 * all the request fields
 * id
-* manage (boolean, determines if the user can perform actions on the object)
+* manage (boolean, true if lb is created by the user, false - if created by GLB code)
 * loadbalancerloadbalancerlistenermaps
 * loadbalancertargets
 * loadbalancerpolicies
