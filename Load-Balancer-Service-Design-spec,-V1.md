@@ -24,9 +24,9 @@ Response fields:
 * all the request fields
 * id
 * manage (boolean, determines if the user can perform actions on the object)
-* loadbalancerloadbalancertargetmaps
 * loadbalancerloadbalancerlistenermaps
-* loadbalancerloadbalancerpolicymaps
+* loadbalancertargets
+* loadbalancerpolicies
 
 Operations:
 * CRUD
@@ -50,61 +50,35 @@ Operations:
 
 Amazon behavior: listener can't exist w/o the load balancer.
 
-
-4) /**loadbalancerpolicy**
-
-Request fields:
-* loadBalancerId (Long, required)
-* name (String, required)
-* type (All available policy types will be listed when call /loadbalancerpolicytype)
-* attributes (Map, required)
-
-Response fields:
-* all the request fields
-* id
-
-Operations:
-* CRUD
-
-
-Amazon behavior: policy can't exist w/o the load balancer.
-
-
-5) /**loadbalancertarget**
-
-Request fields:
-* instanceId (Long, optional)
-* ipAddress (String, optional)
-
-Response fields:
-* all the request fields
-* id
-
-Operations:
-* CRUD
-
-
-6) /**loadbalancerloadbalancerlistenermaps**
+4) /**loadbalancerloadbalancerlistenermaps**
 
 Fields:
 * lbId
 * instanceId
 
-7) /**loadbalancerloadbalancertargetmaps**
 
-Fields:
-* lbId
-* targetId
+New data types
+1) /**loadbalancerpolicy**
 
-8) /**loadbalancerloadbalancerpolicymaps**
+Properties:
+* name (String, required)
+* type (Enum, required)
+* attributes (Map, required)
 
-Fields:
-* lbId
-* policyId
+
+Amazon behavior: policy can't exist w/o the load balancer.
+
+
+2) /**loadbalancertarget**
+
+Properties:
+* instanceId (Long, optional)
+* ipAddress (String, optional)
+
 
 9) /**loadbalancerpolicytype**
 
-Returns list of supported policies types (TBD based on what haProxy/Route 53 support)
+How to represent enum in the API?
 
 TBD in future versions
 ----------
