@@ -20,16 +20,20 @@ Use cases
 
 User flow
 -----------
+The user flow is defined from UseCase#2 perspective. GLB flow will re-use the same flow
+
 1) Create an LB for the host(s); specify policy and a healthcheck. Optionally specify instance(s) (you can add/modify it later).
 
 TODO: as certificates are not supported in V1, find out what policy types can work w/o SSL
 
 2) Create an LB listener(s).
 
-3) Assign the LB listener(s) to the LB created on step 1)
+3) Assign the LB listener(s) to the LB by performing AddLoadBalancerListener on a Load Balancer object
 
-4) Add instance(s) to the LB
+4) Add instance(s) to the LB by executing AddLoadBalancerInstance Action on a Load Balancer object.
 
+Listeners/instances can be assigned/removed to/from LB through its lifecycle by performing Add/RemoveLoadBalancerListener and Add/RemoveLoadBalancerInstance commands
+ 
 API Targets
 ----------
 1) /**globalloadbalancer** (extends loadbalancer)
@@ -58,8 +62,8 @@ Operations:
 * CRUD
 * Add/RemoveLoadBalancerListener - performed on a single pre-created listener object
 * SetLoadBalancerListeners - performed on a set of listeners. You can select/unselect multiple ones here.
-* Add/RemoveLoadBalancerTarget - a single load balancer target will be createdAndAdded/removed here.
-* SetLoadBalancerTargets - Multiple targets can be createdAndAdded/removed as a part of this operation. 
+* Add/RemoveLoadBalancerTarget - a single load balancer target (ipAddress/instanceId) will be createdAndAdded/removed here.
+* SetLoadBalancerTargets - Multiple targets (IpAddresses/instanceIds) can be createdAndAdded/removed as a part of this operation. 
 
 
 3) /**loadbalancerlistener**
