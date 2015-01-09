@@ -81,8 +81,7 @@ Response fields:
 * id
 
 Operations:
-* addToLoadBalancer - as a result, loadbalancerloadbalancerlistenermap entry (#7) is generated
-* removeFromLoadBalancer - as a result, the entry from loadbalancerloadbalancerlistenermap (#7) is removed
+* CRUD
 
 
 6) /**loadbalancerloadbalancerlistenermaps**
