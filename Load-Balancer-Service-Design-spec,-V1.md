@@ -65,7 +65,7 @@ Fields:
 
 New data types
 ---------------
-1) /**loadbalancerpolicy**
+1) **loadbalancerpolicy**
 
 Properties:
 * name (String, required)
@@ -73,14 +73,14 @@ Properties:
 * attributes (Map, required)
 
 
-2) /**loadbalancertarget**
+2) **loadbalancertarget**
 
 Properties:
 * instanceId (Long, optional)
 * ipAddress (String, optional)
 
 
-9) /**loadbalancerpolicytype**
+2) **loadbalancerpolicytype**
 
 How to represent enum in the API?
 
