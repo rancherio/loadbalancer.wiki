@@ -16,7 +16,9 @@ Use cases
 
 User flow
 -----------
-
+1) Create a Load Balancer.
+2) Create a Load Balancer listener(s).
+3) Assign a Load Balancer listener(s) to the Load Balancer created on step 1)
 
 
 API Targets
