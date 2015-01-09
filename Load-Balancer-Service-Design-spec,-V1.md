@@ -22,17 +22,21 @@ User flow
 -----------
 The user flow is defined from UseCase#2 perspective. GLB flow will re-use the same flow
 
-1) Create an LB for the host(s); specify policy and a healthcheck. Optionally specify instance(s) (you can add/modify it later).
+1) Create an LB for the host(s); specify policy and a healthcheck. Optionally specify target(s) (you can add/modify it later).
 
 TODO: as certificates are not supported in V1, find out what policy types can work w/o SSL
 
 2) Create an LB listener(s).
 
+IMP: only http/tcp protocols are supported in V1 as there is no Certificate support
+
 3) Assign the LB listener(s) to the LB by performing AddLoadBalancerListener on a Load Balancer object
 
-4) Add instance(s) to the LB by executing AddLoadBalancerInstance Action on a Load Balancer object.
+4) Add target(s) to the LB by executing AddLoadBalancerTarget Action on a Load Balancer object.
 
-Listeners/instances can be assigned/removed to/from LB through its lifecycle by performing Add/RemoveLoadBalancerListener and Add/RemoveLoadBalancerInstance commands
+* Listeners/targets can be assigned/removed to/from LB through its lifecycle by performing Add/RemoveLoadBalancerListener and Add/RemoveLoadBalancerTarget commands
+* The same listener can be assigned to multiple LBs. So it would be enough to create one listener for 80:80:http and re-use it across multiple load balancers.
+* TBD: we probably shouldn't allow removing LB listener if its referenced by the LB(s). It has to be removed from the LB(s) first.
  
 API Targets
 ----------
