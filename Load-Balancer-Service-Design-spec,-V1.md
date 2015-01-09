@@ -9,6 +9,11 @@ References
 Use cases
 -----------
 
+User flow
+-----------
+
+
+
 API Targets
 ----------
 1) /**globalloadbalancer** (extends loadbalancer)
@@ -89,6 +94,10 @@ Properties:
 
 2) **loadbalancerpolicytype**
 * type (Enum)
+
+
+Development stages
+-----------
 
 TBD in future versions
 ----------
