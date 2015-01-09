@@ -18,7 +18,8 @@ API Targets
 Request fields:
 * name (String, required)
 * hostIds (Set of Long, required) - accepts only single value
-
+* loadbalancertargets (optional)
+* loadbalancerpolicies (optional)
 
 Response fields:
 * all the request fields
@@ -31,6 +32,8 @@ Response fields:
 Operations:
 * CRUD
 
+Create: creates an entry in the DB
+Update will update all the targets and the policies.
 
 3) /**loadbalancerlistener**
 
@@ -46,9 +49,12 @@ Response fields:
 * id
 
 Operations:
-* CRUD
+* CRD
+* addToLoadBalancer
+* removeFromLoadBalancer
 
-Amazon behavior: listener can't exist w/o the load balancer.
+Create: just creates the entry in the DB
+AddToLoadBalancer: triggers HA proxy config update. Life Cycle of the Listener? Life cycle of the Load Balancer? 
 
 4) /**loadbalancerloadbalancerlistenermaps**
 
@@ -64,9 +70,6 @@ Properties:
 * name (String, required)
 * type (Enum, required)
 * attributes (Map, required)
-
-
-Amazon behavior: policy can't exist w/o the load balancer.
 
 
 2) /**loadbalancertarget**
