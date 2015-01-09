@@ -34,6 +34,7 @@ IMP: only http/tcp protocols are supported in V1 as there is no Certificate supp
 
 4) Add target(s) to the LB by executing AddLoadBalancerTarget Action on a Load Balancer object.
 
+
 * Listeners/targets can be assigned/removed to/from LB through its lifecycle by performing Add/RemoveLoadBalancerListener and Add/RemoveLoadBalancerTarget commands
 * The same listener can be assigned to multiple LBs. So it would be enough to create one listener for 80:80:http and re-use it across multiple load balancers.
 * TBD: we probably shouldn't allow removing LB listener if its referenced by the LB(s). It has to be removed from the LB(s) first.
