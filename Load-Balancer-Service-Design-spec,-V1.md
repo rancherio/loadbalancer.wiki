@@ -62,7 +62,12 @@ Fields:
 * lbId
 * instanceId
 
-5) 
+ 
+
+New DB tables
+---------------
+load_balancer
+lb_
 
 
 New data types
