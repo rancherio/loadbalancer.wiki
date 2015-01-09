@@ -64,7 +64,7 @@ Response fields:
 * loadbalancertargets
 * loadbalancerpolicies
 
-Operations:
+Actions:
 * CRUD
 * Add/RemoveLoadBalancerListener - performed on a single pre-created listener object
 * SetLoadBalancerListeners - performed on a set of listeners. You can select/unselect multiple ones here.
@@ -85,7 +85,7 @@ Response fields:
 * all the request fields
 * id
 
-Operations:
+Actions:
 * CRD
 
 
