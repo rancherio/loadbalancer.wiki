@@ -21,8 +21,9 @@ Response fields:
 * all the request fields
 * id
 * manage (boolean, determines if the user can perform actions on the object)
-* listenters
-* targets
+* loadbalancerloadbalancertargetmaps
+* loadbalancerloadbalancerlistenermaps
+* loadbalancerloadbalancerpolicymaps
 
 Operations:
 * CRUD
@@ -93,7 +94,13 @@ Fields:
 * lbId
 * targetId
 
-8) /loadbalancerpolicytype
+8) /loadbalancerloadbalancerpolicymaps
+
+Fields:
+* lbId
+* policyId
+
+9) /loadbalancerpolicytype
 
 Returns list of supported policies types (TBD based on what haProxy/Route 53 support)
 
