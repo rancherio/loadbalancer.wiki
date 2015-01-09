@@ -17,6 +17,8 @@ User flow
 API Targets
 ----------
 1) /**globalloadbalancer** (extends loadbalancer)
+
+Request fields:
 * hostIds
 
 2) /**loadbalancer**
@@ -24,6 +26,7 @@ API Targets
 Request fields:
 * name (String, required)
 * hostId (Long, required)
+* health
 * loadbalancertargets (optional)
 * loadbalancerpolicies (optional)
 
@@ -85,7 +88,8 @@ New DB tables
 All standard fields - id, name, state, kind, data, etc - are coming by default. I've listed only extra fields + emphasize object specific info if stored in the standard field
 
 1) load_balancer
-* hostId
+* hostId (null for a GLB; host mappings are stored in lb_target table for it)
+* health
 
 LBPolicy(s) info is stored in the "data" field
 
@@ -109,26 +113,6 @@ LBPolicy(s) info is stored in the "data" field
 * lb_id
 * lb_listener_id
 
-
-New data types
----------------
-1) **loadbalancerpolicy**
-
-Properties:
-* name (String)
-* type (PolicyType, Enum) - types are to be determined based on what HAproxy/Route 53 support
-* attributes (Map, required)
-
-
-2) **loadbalancertarget**
-
-Properties:
-* instanceId (Long, optional)
-* ipAddress (String, optional)
-
-
-2) **loadbalancerpolicytype**
-* type (Enum)
 
 
 Development stages
