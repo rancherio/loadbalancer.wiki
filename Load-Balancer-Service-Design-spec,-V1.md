@@ -10,6 +10,8 @@ References
 
 Use cases
 -----------
+#1 User creates an LB to manage his instances on a particular host. This LB will be treated as a local LB, and can't be assigned to GLB
+#2 User create a GLB to manage instances on multiple hosts. LB(s) creation is triggered automatically on every host specified.
 
 User flow
 -----------
