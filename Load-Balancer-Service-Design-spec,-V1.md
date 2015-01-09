@@ -111,7 +111,7 @@ Actions:
 
 CD are not available here. Mapping gets created/removed by performing Add/Set/RemoveLoadBalancerTarget or Update operation to update the HostId(s) on an LB
 
-6) /**loadbalancerloadbalancerinstance**, extends from loadbalancerloadbalancertargets
+6) /**loadbalancerloadbalancerinstance**, extends loadbalancerloadbalancertargets
 
 Returns the instances assigned to a LB
 
@@ -120,7 +120,7 @@ Fields:
 * instanceId (Container ref)
 * ipAddress
 
-7) /**loadbalancerloadbalancerhost**, extends from loadbalancerloadbalancertargets
+7) /**loadbalancerloadbalancerhost**, extends loadbalancerloadbalancertargets
 
 Lists the hosts assigned to a LB
 
