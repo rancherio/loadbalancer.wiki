@@ -45,13 +45,13 @@ API Targets
 1) /**globalloadbalancer** (extends loadbalancer)
 
 Request fields:
-* hostIds
+* hostIds (Array[Host], required)
 
 2) /**loadbalancer**
 
 Request fields:
 * name (String, required)
-* hostId (Long, required)
+* hostId (Host, required)
 * health (optional)
 * loadbalancertargets (optional)
 * loadbalancerpolicies (optional)
@@ -91,9 +91,9 @@ Operations:
 
 4) /**loadbalancerloadbalancerlistenermaps**
 
-RequestFields:
-* lbId
-* instanceId
+Fields:
+* lbId (LoadBalancer ref)
+* lbListenerId (LoadBalancerListener ref)
 
 Actions: 
 
@@ -101,13 +101,34 @@ Actions:
 
 CD are not available here. Mapping gets created/removed by performing Add/Set/RemoveLoadBalancerListener on a LoadBalancer object
 
-5) /**loadbalancerloadbalancertargetmaps**
+5) /**loadbalancerloadbalancertargets**
+* lbId
+* CreateType: Host/Instance
 
 Actions: 
 
 * R
 
-CD are not available here. Mapping gets created/removed by performing Add/Set/RemoveLoadBalancerTarget on a LoadBalancer object
+CD are not available here. Mapping gets created/removed by performing Add/Set/RemoveLoadBalancerTarget or Update operation to update the HostId(s) on an LB
+
+6) /**loadbalancerloadbalancerinstance**, extends from loadbalancerloadbalancertargets
+
+Returns the instances assigned to a LB
+
+Fields:
+* lbId (LoadBalancer ref)
+* instanceId (Container ref)
+* ipAddress
+
+7) /**loadbalancerloadbalancerhost**, extends from loadbalancerloadbalancertargets
+
+Lists the hosts assigned to a LB
+
+Fields:
+* lbId (LoadBalancer ref)
+* hostId (Host ref)
+
+
 
 New DB tables
 ---------------
