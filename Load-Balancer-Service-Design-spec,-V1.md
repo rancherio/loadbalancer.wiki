@@ -93,4 +93,5 @@ Properties:
 TBD in future versions
 ----------
 * Add SSL Certificate support
-* HA proxy containers load management
+* HA proxy containers load management (multiple HA proxy containers per host support)
+* Implement Start/Stop actions for the load balancer
