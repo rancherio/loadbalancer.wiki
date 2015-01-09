@@ -1,6 +1,6 @@
 Overview
 --------
-This doc covers high level design and limitations for Version 1 of Rancher Load Balancer Service
+This doc covers high level design and V1 feature set for Rancher Load Balancer Service
 
 References
 ----------
