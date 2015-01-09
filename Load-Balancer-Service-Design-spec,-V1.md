@@ -59,8 +59,6 @@ Response fields:
 Operations:
 * CRD
 
-Create: just creates the entry in the DB
-AddToLoadBalancer: triggers HA proxy config update. Life Cycle of the Listener? Life cycle of the Load Balancer? 
 
 4) /**loadbalancerloadbalancerlistenermaps**
 
@@ -70,14 +68,17 @@ RequestFields:
 
 Actions: 
 
-* CRD
+* R
 
- 
-5) /**loadbalancerloadbalancerlistenermaps**
+CD are not available here. Mapping gets created/removed by performing Add/Set/RemoveLoadBalancerListener on a LoadBalancer object
+
+5) /**loadbalancerloadbalancertargetmaps**
 
 Actions: 
 
 * R
+
+CD are not available here. Mapping gets created/removed by performing Add/Set/RemoveLoadBalancerTarget on a LoadBalancer object
 
 New DB tables
 ---------------
