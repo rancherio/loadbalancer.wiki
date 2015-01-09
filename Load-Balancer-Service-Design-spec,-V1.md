@@ -6,7 +6,10 @@ References
 ----------
 [Feature: Load Balancer Service](https://github.com/rancherio/rancher/issues/28)
 
-
+Dictionary
+----------
+GLB - Global Load Balancer (Route53)
+LB - Local Load Balancer - the HA proxy container instance Rancher creates on per host basis
 
 Use cases
 -----------
@@ -16,10 +19,15 @@ Use cases
 
 User flow
 -----------
-1) Create a Load Balancer.
-2) Create a Load Balancer listener(s).
-3) Assign a Load Balancer listener(s) to the Load Balancer created on step 1)
+1) Create an LB for the host(s); specify policy and a healthcheck. Optionally specify instance(s) (you can add/modify it later).
 
+TODO: as certificates are not supported in V1, find out what policy types can work w/o SSL
+
+2) Create an LB listener(s).
+
+3) Assign the LB listener(s) to the LB created on step 1)
+
+4) Add instance(s) to the LB
 
 API Targets
 ----------
