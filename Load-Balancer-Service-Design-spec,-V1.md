@@ -6,5 +6,10 @@ References
 ----------
 [Feature: Load Balancer Service](https://github.com/rancherio/rancher/issues/28)
 
-Limitations
+Details
 ----------
+
+TBD in future versions
+----------
+* Add SSL Certificate support
+* HA proxy containers load management
