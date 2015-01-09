@@ -81,8 +81,7 @@ Properties:
 
 
 2) **loadbalancerpolicytype**
-
-How to represent enum in the API?
+* type (Enum)
 
 TBD in future versions
 ----------
