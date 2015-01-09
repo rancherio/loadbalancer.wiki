@@ -62,6 +62,8 @@ Fields:
 * lbId
 * instanceId
 
+5) 
+
 
 New data types
 ---------------
