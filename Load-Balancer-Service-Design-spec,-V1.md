@@ -17,12 +17,13 @@ User flow
 API Targets
 ----------
 1) /**globalloadbalancer** (extends loadbalancer)
+* hostIds
 
 2) /**loadbalancer**
 
 Request fields:
 * name (String, required)
-* hostIds (Set of Long, required) - accepts only single value
+* hostId (Long, required)
 * loadbalancertargets (optional)
 * loadbalancerpolicies (optional)
 
@@ -36,9 +37,11 @@ Response fields:
 
 Operations:
 * CRUD
+* Add/RemoveLoadBalancerListener - performed on a single pre-created listener object
+* SetLoadBalancerListeners - performed on a set of listeners. You can select/unselect multiple ones here.
+* Add/RemoveLoadBalancerTarget - a single load balancer target will be createdAndAdded/removed here.
+* SetLoadBalancerTargets - Multiple targets can be createdAndAdded/removed as a part of this operation. 
 
-Create: creates an entry in the DB
-Update will update all the targets and the policies.
 
 3) /**loadbalancerlistener**
 
@@ -55,24 +58,55 @@ Response fields:
 
 Operations:
 * CRD
-* addToLoadBalancer
-* removeFromLoadBalancer
 
 Create: just creates the entry in the DB
 AddToLoadBalancer: triggers HA proxy config update. Life Cycle of the Listener? Life cycle of the Load Balancer? 
 
 4) /**loadbalancerloadbalancerlistenermaps**
 
-Fields:
+RequestFields:
 * lbId
 * instanceId
 
+Actions: 
+
+* CRD
+
  
+5) /**loadbalancerloadbalancerlistenermaps**
+
+Actions: 
+
+* R
 
 New DB tables
 ---------------
-load_balancer
-lb_
+All standard fields - id, name, state, kind, data, etc - are coming by default. I've listed only extra fields + emphasize object specific info if stored in the standard field
+
+1) load_balancer
+* hostId
+
+LBPolicy(s) info is stored in the "data" field
+
+
+2) lb_target
+* instance_id
+* ipAddress
+* host_id
+* load_balancer_id
+* weight (populated only when kind="host")
+
+"kind" field can take "host"/"instance" values depending on the target type
+
+3) lb_listener
+* src_port
+* srt_protocol
+* target_port
+* target_protocol
+
+4) load_balancer_lb_listener_map
+* lb_id
+* lb_listener_id
 
 
 New data types
@@ -80,8 +114,8 @@ New data types
 1) **loadbalancerpolicy**
 
 Properties:
-* name (String, required)
-* type (Enum, required)
+* name (String)
+* type (PolicyType, Enum) - types are to be determined based on what HAproxy/Route 53 support
 * attributes (Map, required)
 
 
