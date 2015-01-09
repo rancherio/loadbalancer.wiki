@@ -8,8 +8,9 @@ References
 
 Dictionary
 ----------
-GLB - Global Load Balancer (Route53)
-LB - Local Load Balancer - the HA proxy container instance Rancher creates on per host basis
+**GLB** - Global Load Balancer (Route53)
+
+**LB** - Local Load Balancer - the HA proxy container instance Rancher creates on per host basis
 
 Use cases
 -----------
