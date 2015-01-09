@@ -6,11 +6,14 @@ References
 ----------
 [Feature: Load Balancer Service](https://github.com/rancherio/rancher/issues/28)
 
+Use cases
+-----------
+
 API Targets
 ----------
-1) /globalloadbalancer (extends loadbalancer)
+1) /**globalloadbalancer** (extends loadbalancer)
 
-2) /loadbalancer
+2) /**loadbalancer**
 
 Request fields:
 * name (String, required)
@@ -29,7 +32,7 @@ Operations:
 * CRUD
 
 
-3) /loadbalancerlistener
+3) /**loadbalancerlistener**
 
 Request fields:
 * srcPort (int, required)
@@ -48,7 +51,7 @@ Operations:
 Amazon behavior: listener can't exist w/o the load balancer.
 
 
-4) /loadbalancerpolicy
+4) /**loadbalancerpolicy**
 
 Request fields:
 * loadBalancerId (Long, required)
@@ -67,7 +70,7 @@ Operations:
 Amazon behavior: policy can't exist w/o the load balancer.
 
 
-5) /loadbalancertarget
+5) /**loadbalancertarget**
 
 Request fields:
 * instanceId (Long, optional)
@@ -82,25 +85,25 @@ Operations:
 * removeFromLoadBalancer - as a result, the entry from loadbalancerloadbalancerlistenermap (#7) is removed
 
 
-6) /loadbalancerloadbalancerlistenermaps
+6) /**loadbalancerloadbalancerlistenermaps**
 
 Fields:
 * lbId
 * instanceId
 
-7) /loadbalancerloadbalancertargetmaps
+7) /**loadbalancerloadbalancertargetmaps**
 
 Fields:
 * lbId
 * targetId
 
-8) /loadbalancerloadbalancerpolicymaps
+8) /**loadbalancerloadbalancerpolicymaps**
 
 Fields:
 * lbId
 * policyId
 
-9) /loadbalancerpolicytype
+9) /**loadbalancerpolicytype**
 
 Returns list of supported policies types (TBD based on what haProxy/Route 53 support)
 
