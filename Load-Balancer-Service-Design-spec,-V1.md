@@ -162,8 +162,9 @@ LBPolicy(s) info is stored in the "data" field
 
 
 
-Development stages
+Full Functional spec
 -----------
+[LB functional spec](https://github.com/rancherio/loadbalancer/wiki/Load-Balancer-Functional-Specification)
 
 TBD in future versions
 ----------
