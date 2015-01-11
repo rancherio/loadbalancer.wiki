@@ -26,11 +26,11 @@ The user flow is defined from UseCase#2 perspective. GLB flow will re-use the sa
 
 1) Create an LB for the host(s); specify policy and a healthcheck. Optionally specify target(s) (you can add/modify it later).
 
-TODO: as certificates are not supported in V1, find out what policy types can work w/o SSL
+**TODO**: as certificates are not supported in V1, find out what policy types can work w/o SSL
 
 2) Create an LB listener(s).
 
-IMP: only http/tcp protocols are supported in V1 as there is no Certificate support
+**IMP**: only http/tcp protocols are supported in V1 as there is no Certificate support
 
 3) Assign the LB listener(s) to the LB by performing AddLoadBalancerListener on a Load Balancer object
 
@@ -70,19 +70,16 @@ Actions:
 
 3) /**loadbalancerlistener**
 
-Request fields:
+Fields:
 * srcPort (int, required)
 * targetPort (int, required)
 * sourceProtocol (String, required)
 * targetProtocol (String, required)
 * loadBalancerId (Long, required)
 
-Response fields:
-* all the request fields
-* id
 
 Actions:
-* CRD
+* CRD (no updates are supported; if changes are needed, old listener should be removed, and new created)
 
 
 4) /**loadbalancerloadbalancerlistenermaps**
