@@ -12,6 +12,8 @@ Dictionary
 
 **LB** - Local Load Balancer - the HA proxy container instance Rancher creates on per host basis
 
+**LB-instance** - the instance container where HA proxy software is installed
+
 Use cases
 -----------
 **Use Case #1** User creates an LB to manage his instances on a particular host. This LB will be treated as a local LB, and can't be assigned to GLB
@@ -169,5 +171,5 @@ Full Functional spec
 TBD in future versions
 ----------
 * Add SSL Certificate support
-* HA proxy containers load management (multiple HA proxy containers per host support)
+* LB-instance load management (multiple LB-instances per host support, startup/shutdown on demand)
 * Implement Start/Stop actions for the load balancer
