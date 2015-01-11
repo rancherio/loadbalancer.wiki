@@ -32,9 +32,9 @@ The user flow is defined from UseCase#2 perspective. GLB flow will re-use the sa
 
 **IMP**: only http/tcp protocols are supported in V1 as there is no Certificate support
 
-3) Assign the LB listener(s) to the LB by performing AddLoadBalancerListener on a Load Balancer object
+3) Assign the LB listener(s) to the LB by performing AddLoadBalancerListener on a LB object
 
-4) Add instances to the LB (rancher containers' IDs, or simply specify the IPs) to the LB by executing AddInstanceToLoadBalancer Action on a Load Balancer object. All listeners assigned to the LB, will be applied to all the instances within the LB.
+4) Add instances to the LB (rancher containers' IDs, or simply specify the IPs) to the LB by executing AddInstanceToLoadBalancer Action on a LB object. All listeners assigned to the LB, will be applied to all the instances within the LB.
 
 5) Modifying existing LB
 
@@ -64,7 +64,7 @@ Actions:
 * CRUD
 * Add/RemoveLoadBalancerListener - performed on a single pre-created listener object
 * SetLoadBalancerListeners - performed on a set of listeners. You can select/unselect multiple ones here.
-* AddInstanceToLoadBalancer/RemoveInstanceFromLoadBalancer - a single load balancer instance (ipAddress/instanceId) will be createdAndAdded/removed here.
+* AddInstanceToLoadBalancer/RemoveInstanceFromLoadBalancer - a single LB instance (ipAddress/instanceId) will be createdAndAdded/removed here.
 * SetLoadBalancerInstances - Multiple instances (IpAddresses/instanceIds) can be createdAndAdded/removed as a part of this operation. 
 
 
@@ -164,4 +164,4 @@ TBD in future versions
 ----------
 * Add SSL Certificate support
 * LB-instance load management (multiple LB-instances per host support, startup/shutdown on demand)
-* Implement Start/Stop actions for the load balancer
+* Implement Start/Stop actions for the LB. Those actions are meant to reload HA proxy config and do HA proxy restart if something goes wrong.
