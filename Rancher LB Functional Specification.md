@@ -27,3 +27,34 @@ Major dev stages
 1 - should be done first so the UI development can be started right away
 2-4 - cattle server code only, will be tested on simulator first
 5-7 - LB-instance backend development.
+
+
+New DB tables
+----------------
+All standard fields - id, name, state, kind, data, etc - are coming by default. I've listed only extra fields + emphasize object specific info if stored in the standard field
+
+1) load_balancer
+* hostId (null for a GLB; host mappings are stored in lb_target table for it)
+* health
+
+LBPolicy(s) info is stored in the "data" field
+
+
+2) lb_target
+* instance_id
+* ipAddress
+* host_id
+* load_balancer_id
+* weight (populated only when kind="host")
+
+"kind" field can take "host"/"instance" values depending on the target type
+
+3) lb_listener
+* src_port
+* srt_protocol
+* target_port
+* target_protocol
+
+4) load_balancer_lb_listener_map
+* lb_id
+* lb_listener_id
