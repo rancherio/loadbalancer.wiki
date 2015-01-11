@@ -22,7 +22,7 @@ Use cases
 
 User flow
 -----------
-The user flow is defined from UseCase#2 perspective. GLB flow will re-use the same flow
+The user flow is defined from UseCase#2 perspective. GLB flow will re-use the same logic
 
 1) Create an LB for the host(s); specify policy and a healthcheck. Optionally specify target(s) (you can add/modify it later).
 
@@ -34,13 +34,13 @@ IMP: only http/tcp protocols are supported in V1 as there is no Certificate supp
 
 3) Assign the LB listener(s) to the LB by performing AddLoadBalancerListener on a Load Balancer object
 
-4) Add target(s) to the LB by executing AddLoadBalancerTarget Action on a Load Balancer object. All listeners assigned to the LB, will be applied to all the targets.
+4) Add targets (rancher containers' IDs, or simply specify the IPs) to the LB by executing AddLoadBalancerTarget Action on a Load Balancer object. All listeners assigned to the LB, will be applied to all the targets.
 
 5) Modifying existing LB
 
 * Listeners/targets can be assigned/removed to/from LB through its lifecycle by performing Add/RemoveLoadBalancerListener and Add/RemoveLoadBalancerTarget commands
-* The same listener can be assigned to multiple LBs. So it would be enough to create one listener for 80:80:http and re-use it across multiple load balancers.
-* TBD: we probably shouldn't allow removing LB listener if its referenced by the LB(s). It has to be removed from the LB(s) first.
+* The same listener can be assigned to multiple LBs. So it would be enough to create one listener for 80:80:http and re-use it across multiple LBs.
+* TBD: we probably shouldn't allow removing LB listener if its referenced by LBs. It has to be removed from the LBs first.
  
 API Targets
 ----------
@@ -51,20 +51,14 @@ Request fields:
 
 2) /**loadbalancer**
 
-Request fields:
+Fields:
 * name (String, required)
-* hostId (Host, required)
+* hostId (Host, required) - this value will be hidden from the GLB as that one accepts an Array of HostIds
 * health (optional)
 * loadbalancertargets (optional)
 * loadbalancerpolicies (optional)
+* manage (boolean, true if lb is created by the user, false - if created by GLB code. Not exposed in the request, set internally)
 
-Response fields:
-* all the request fields
-* id
-* manage (boolean, true if lb is created by the user, false - if created by GLB code)
-* loadbalancerloadbalancerlistenermaps
-* loadbalancertargets
-* loadbalancerpolicies
 
 Actions:
 * CRUD
