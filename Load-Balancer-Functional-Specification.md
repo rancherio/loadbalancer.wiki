@@ -15,6 +15,7 @@ Major dev stages
 
 * add HA proxy software to the Image (the same image will be shared by rancher-agent, network-instance and haProxy-instance)
 * HA proxy container deployment logic (on LB creation)
+
 4. Hook in the Configuration Item Framework: used to generate and pass the config updates to the backend (HA proxy container)
 5. Generate valid configuration based on the LB container(s)/target(s) DB records
 6. HA proxy Agent instance deployment, rancher-agent logic
