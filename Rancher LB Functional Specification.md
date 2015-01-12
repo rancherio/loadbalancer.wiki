@@ -37,8 +37,8 @@ All standard fields - id, name, state, kind, data, etc - are coming by default. 
 
 1. load_balancer
   * hostId (null for a GLB; host mappings are stored in lb_target table for it)
-  * healthCheck
-  * LBPolicy(s) info is stored in the "data" field
+  * healthCheck(s) - info is stored in the "data" field
+  * LBPolicy(s) - info is stored in the "data" field
 2. load_balancer_target_map
   * instance_id
   * ipAddress
