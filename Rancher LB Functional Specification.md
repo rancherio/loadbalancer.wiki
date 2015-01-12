@@ -39,14 +39,12 @@ All standard fields - id, name, state, kind, data, etc - are coming by default. 
   * hostId (null for a GLB; host mappings are stored in lb_target table for it)
   * health
   * LBPolicy(s) info is stored in the "data" field
-2. lb_target
+2. load_balancer_target_map
   * instance_id
   * ipAddress
-  * host_id
   * load_balancer_id
   * weight (populated only when kind="host")
-  * "kind" field can take "host"/"instance" values depending on the target type
-3. lb_listener
+3. load_balancer_listener
   * src_port
   * srt_protocol
   * target_port
@@ -54,3 +52,5 @@ All standard fields - id, name, state, kind, data, etc - are coming by default. 
 4. load_balancer_lb_listener_map
   * lb_id
   * lb_listener_id
+5. load_balancer_lb_host_map
+TBD
