@@ -10,15 +10,14 @@ Dictionary
 ----------
 **GLB** - Global Load Balancer (Route53)
 
-**LB** - Local Load Balancer - the HA proxy container instance Rancher creates on per host basis
+**LB** - Local Load Balancer - the HA proxy container Rancher creates on per host basis
 
-**LB-instance** - the instance container where HA proxy software is installed
 
 Use cases
 -----------
-**Use Case #1** User creates an LB to manage his instances on a particular host. This LB will be treated as a local LB, and can't be assigned to GLB
+**Use Case #1** User creates an LB with the hostId passed in; Cattle launches HA proxy on the host specified. This LB will be treated as a local LB, and can't be assigned to GLB later on.
 
-**Use Case #2** User creates a GLB to manage instances on multiple hosts. LB(s) creation is triggered automatically on every host specified. One LB per host is spanned. 
+**Use Case #2** User creates a GLB with the hostIds specified along with the weight for all of them. LBs (HA proxy containers) creation is triggered automatically on every host specified. 
 
 User flow
 -----------
@@ -34,11 +33,11 @@ The user flow is defined from UseCase#2 perspective. GLB flow will re-use the sa
 
 3) Assign the LB listener(s) to the LB by performing AddLoadBalancerListener on a LB object
 
-4) Add instances to the LB (rancher containers' IDs, or simply specify the IPs) to the LB by executing AddInstanceToLoadBalancer Action on a LB object. All listeners assigned to the LB, will be applied to all the instances within the LB.
+4) Add targets to the LB (rancher containers' IDs, or simply specify the IPs) to the LB by executing AddLoadBalancerTarget Action on a LB object. All listeners assigned to the LB, will be applied to all the targets within the LB.
 
 5) Modifying existing LB
 
-* Listeners/targets can be assigned/removed to/from LB through its lifecycle by performing Add/RemoveLoadBalancerListener and AddInstanceToLoadBalancer/RemoveInstanceFromLoadBalancer commands
+* Listeners/targets can be assigned/removed to/from LB through its lifecycle by performing Add/RemoveLoadBalancerListener and Add/RemoveLoadBalancerTargets commands
 * The same listener can be assigned to multiple LBs. So it would be enough to create one listener for 80:80:http and re-use it across multiple LBs.
 * TBD: we probably shouldn't allow removing LB listener if its referenced by LBs. It has to be removed from the LBs first.
  
@@ -54,18 +53,18 @@ Request fields:
 Fields:
 * name (String, required)
 * hostId (Host, required) - this value will be hidden from the GLB as that one accepts an Array of HostIds
-* health (optional)
-* loadbalancerinstances (optional)
+* healthcheck (optional)
+* loadbalancertargets (optional)
 * loadbalancerpolicies (optional)
-* manage (boolean, true if lb is created by the user, false - if created by GLB code. Not exposed in the request, set internally)
+* managed (boolean, true if lb is created by the user, false - if created by GLB code. Not exposed in the request, set internally)
 
 
 Actions:
 * CRUD
 * Add/RemoveLoadBalancerListener - performed on a single pre-created listener object
 * SetLoadBalancerListeners - performed on a set of listeners. You can select/unselect multiple ones here.
-* AddInstanceToLoadBalancer/RemoveInstanceFromLoadBalancer - a single LB instance (ipAddress/instanceId) will be createdAndAdded/removed here.
-* SetLoadBalancerInstances - Multiple instances (IpAddresses/instanceIds) can be createdAndAdded/removed as a part of this operation. 
+* Add/RemoveLoadBalancerTarget - a single LB target (ipAddress/instanceId) will be createdAndAdded/removed here.
+* SetLoadBalancerTargets - Multiple targets (IpAddresses/instanceIds) can be createdAndAdded/removed as a part of this operation. 
 
 
 3) /**loadbalancerlistener**
@@ -94,33 +93,19 @@ Actions:
 
 CD are not available here. Mapping gets created/removed by performing Add/Set/RemoveLoadBalancerListener on a LoadBalancer object
 
-5) /**loadbalancerloadbalancertargets** - as host and instances assigned to the LB, are kept in the same "cattle.target" db, this API schema will contain links to the both types
+5) /**loadbalancerloadbalancertargets** - targets assigned to the LB, are kept in the same "cattle.target" db, this API schema will contain links to the both types
 
 * lbId
-* CreateType: Host/Instance
+* instanceId
+* ipAddress
 
 Actions: 
 
 * R
 
-CD are not available here. Mapping gets created/removed by performing AddInstanceToLoadBalancer/RemoveInstanceFromLoadBalancer/SetLoadBalancerInstances or Update operation to update the HostId(s) on an LB
+CD are not available here. Mapping gets created/removed by performing Add/Remove/SetLoadBalancerTarget 
 
-6) /**loadbalancerloadbalancerinstance**, extends loadbalancerloadbalancertargets
-
-Returns the instances assigned to a LB
-
-Fields:
-* lbId (LoadBalancer ref)
-* instanceId (Container ref)
-* ipAddress
-
-7) /**loadbalancerloadbalancerhost**, extends loadbalancerloadbalancertargets
-
-Lists the hosts assigned to a LB
-
-Fields:
-* lbId (LoadBalancer ref)
-* hostId (Host ref)
+6) TBD - host mapping table
 
 
 
@@ -131,5 +116,4 @@ Full Functional spec
 TBD in future versions
 ----------
 * Add SSL Certificate support
-* LB-instance load management (multiple LB-instances per host support, startup/shutdown on demand)
 * Implement Start/Stop actions for the LB. Those actions are meant to reload HA proxy config and do HA proxy restart if something goes wrong.
