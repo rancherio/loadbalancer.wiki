@@ -52,5 +52,5 @@ All standard fields - id, name, state, kind, data, etc - are coming by default. 
 4. load_balancer_lb_listener_map
   * lb_id
   * lb_listener_id
-5. load_balancer_lb_host_map
+5. load_balancer_host_map
 TBD
