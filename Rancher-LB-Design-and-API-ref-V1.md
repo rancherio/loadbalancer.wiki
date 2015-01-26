@@ -10,14 +10,20 @@ Dictionary
 ----------
 **GLB** - Global Load Balancer (Route53)
 
-**LB** - Local Load Balancer - the HA proxy container Rancher creates on per host basis
+**LB** - Load Balancer created and managed by Rancher. 
+
+**LB Config** - 
+
+**LB Listener**
+
+**LB Target**
 
 
 Use cases
 -----------
-**Use Case #1** User creates an LB with the hostId passed in; Cattle launches HA proxy on the host specified. This LB will be treated as a local LB, and can't be assigned to GLB later on.
+**Use Case #1** User creates an LB, then add (n) number of hosts to it. Depending on number of hosts assigned the LB, the same number of HA proxy instances are launched on the backend - thats the way t horizontal scaling. Each LB gets assigned with an LB config - set of load balancer listeners, healthchecks and policy. The LB config will apply to all the LB targets (containers or ipAddresses) assigned to the LB, on all HA proxy instances within the LB. All the above allows traffic distribution across containers within Rancher network.
 
-**Use Case #2** User creates a GLB with the hostIds specified along with the weight for all of them. LBs (HA proxy containers) creation is triggered automatically on every host specified. 
+**Use Case #2** User creates a GLB and (n) number of LBs. Then each LB should be registered on the GLB along with weight specified. This way traffic coming to GLB public ip, gets distributed across LBs cross clouds/zones/regions.
 
 User flow
 -----------
