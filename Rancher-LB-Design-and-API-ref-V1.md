@@ -14,7 +14,7 @@ Dictionary
 
 **LB Listener** - a process that will listen for connection requests. It's configured with a protocol and a port number for source (client to LB) and target (LB to container) connections.
 
-**LB Config** - Set of LB listeners, LB Health Check and Policy. Each LB gets assigned a single config. Config gets applied on every HA proxy instance that is a part of the LB. Config can be shared by multiple LBs. 
+**LB Config** - Set of LB listeners, LB Health Check and Policy. 
 
 **LB Target** - Rancher container, or user defined ip address, registered within an LB.
 
@@ -51,71 +51,77 @@ Order of steps 2 and 3 can be swapped
 * Hosts/targets can be assigned/removed to/from LB through its lifecycle by performing Add/RemoveLoadBalancerTarget and Add/RemoveLoadBalancerHost commands.
 
  
-API Targets and Actions
+API Targets, Fields (* - required) and Actions
 ----------
-1) /**globalloadbalancer** (extends loadbalancer)
-
-Request fields:
-* hostIds (Array[Host], required)
-
-2) /**loadbalancer**
+1) /**globalLoadBalancer** 
 
 Fields:
-* name (String, required)
-* hostId (Host, required) - this value will be hidden from the GLB as that one accepts an Array of HostIds
-* healthcheck (optional)
-* loadbalancertargets (optional)
-* loadbalancerpolicies (optional)
-* managed (boolean, true if lb is created by the user, false - if created by GLB code. Not exposed in the request, set internally)
+* globalLoadBalancerHealthCheck
+* globalLoadBalancerPolicy
 
+2) /**loadBalancer**
+
+Fields:
+* loadBalancerConfigId (*)
+* globalLoadBalancerId 
+* weight
 
 Actions:
 * CRUD
-* Add/RemoveLoadBalancerListener - performed on a single pre-created listener object
-* SetLoadBalancerListeners - performed on a set of listeners. You can select/unselect multiple ones here.
-* Add/RemoveLoadBalancerTarget - a single LB target (ipAddress/instanceId) will be createdAndAdded/removed here.
-* SetLoadBalancerTargets - Multiple targets (IpAddresses/instanceIds) can be createdAndAdded/removed as a part of this operation. 
+* Add/RemoveLoadBalancerTarget
+* Add/RemoveLoadBalancerHost
+* AddToGlobalLoadBalancer/RemoveFromGlobalLoadBalancer
 
 
-3) /**loadbalancerlistener**
+3) /**loadBalancerListener**
 
 Fields:
-* srcPort (int, required)
-* targetPort (int, required)
-* sourceProtocol (String, required)
-* targetProtocol (String, required)
-* loadBalancerId (Long, required)
-
+* srcPort (*)
+* sourceProtocol (*)
+* targetPort
+* targetProtocol
 
 Actions:
-* CRD (no updates are supported; if changes are needed, old listener should be removed, and new created)
+* CRUD
 
+4)  /**loadBalancerConfigs**
+* loadBalancerHealthCheck
+* loadBalancerPolicy
 
-4) /**loadbalancerloadbalancerlistenermaps**
+5) /**loadBalancerConfigListenerMaps**
 
 Fields:
-* lbId (LoadBalancer ref)
-* lbListenerId (LoadBalancerListener ref)
+* loadBalancerConfig
+* loadBalancerListener
 
 Actions: 
 
 * R
 
-CD are not available here. Mapping gets created/removed by performing Add/Set/RemoveLoadBalancerListener on a LoadBalancer object
+CD actions are not available here. Mapping gets created/removed by performing Add/RemoveLoadBalancerListener on a LB Config object
 
-5) /**loadbalancerloadbalancertargets** - targets assigned to the LB, are kept in the same "cattle.target" db, this API schema will contain links to the both types
+5) /**loadBalancerTargets**
 
-* lbId
-* instanceId
-* ipAddress
+* loadBalancerId 
+* instanceId (mutually exclusive with ipAddress)
+* ipAddress (mutually exclusive with instanceId)
 
 Actions: 
 
 * R
 
-CD are not available here. Mapping gets created/removed by performing Add/Remove/SetLoadBalancerTarget 
+CD actions are not available here. Mapping get created/removed by performing Add/RemoveLoadBalancerTarget 
 
-6) TBD - host mapping table
+6) /**loadBalancerHostMaps** 
+
+* loadBalancerId
+* hostId
+
+Actions: 
+
+* R
+
+CD actions are not available here. Mapping get created/removed by performing Add/RemoveLoadBalancerHost
 
 
 
@@ -127,3 +133,4 @@ TBD in future versions
 ----------
 * Add SSL Certificate support
 * Implement Start/Stop actions for the LB. Those actions are meant to reload HA proxy config and do HA proxy restart if something goes wrong.
+* Add LB autoscale
