@@ -29,26 +29,26 @@ User flow
 -----------
 The user flow is defined from UseCase#1 perspective. The only extra that needs to be done for UseCase#2 - register the LB(s) on GLB
 
-1) Create a Load Balancer Config with HealthCheck and Policy specified using **createLoadBalancer** API
+1) Create a Load Balancer Config with HealthCheck and Policy specified using **loadBalancer.create** API
 
 **TODO**: as certificates are not supported in V1, find out what policy types can work w/o SSL
 
-2) Create LB listener(s) using **createLoadBalancerListener** API and assign them to the LB by performing AddLoadBalancerListener API on an LB object
+2) Create LB listener(s) using **loadBalancerListener.create** API and assign them to the LB by performing AddListener API on an LB object
 
 **IMP**: only http/tcp protocols are supported in V1 as there is no Certificate support
 
-3) Assign host(s) to the LB using **AddLoadBalancerHost** API on an LB object. On each of these hosts HA proxy instance gets started.
+3) Assign host(s) to the LB using **AddLoadHost** API on an LB object. On each of these hosts HA proxy instance gets started.
 
 Order of steps 2 and 3 can be swapped
 
-4) Add targets to the LB (rancher containers' IDs, or simply specify the IPs) to the LB by executing AddLoadBalancerTarget API on a LB object. 
+4) Add targets to the LB (rancher containers' IDs, or simply specify the IPs) to the LB by executing AddTarget API on a LB object. 
 
 5) Modifying existing LB
 
-* Listeners can be assigned/removed to/from LB Config through its lifecycle by performing Add/RemoveLoadBalancerListener command.
+* Listeners can be assigned/removed to/from LB Config through its lifecycle by performing Add/RemoveListener command.
 * The same listener can be assigned to multiple LB Configs. So it would be enough to create one listener for 80:80:http and re-use it across configs.
 * The same config can be assigned to multiple LBs. This way you can share config between 2 LBs performing the same task but in different regions for example.
-* Hosts/targets can be assigned/removed to/from LB through its lifecycle by performing Add/RemoveLoadBalancerTarget and Add/RemoveLoadBalancerHost commands.
+* Hosts/targets can be assigned/removed to/from LB through its lifecycle by performing Add/RemoveTarget and Add/RemoveHost commands.
 
  
 API Targets, Fields (* - required) and Actions
@@ -59,6 +59,10 @@ Fields:
 * globalLoadBalancerHealthCheck
 * globalLoadBalancerPolicy
 
+Actions:
+* AddLoadBalancer/RemoveLoadBalancer
+
+
 2) /**loadBalancer**
 
 Fields:
@@ -68,9 +72,8 @@ Fields:
 
 Actions:
 * CRUD
-* Add/RemoveLoadBalancerTarget
-* Add/RemoveLoadBalancerHost
-* AddToGlobalLoadBalancer/RemoveFromGlobalLoadBalancer
+* Add/RemoveTarget
+* Add/RemoveHost
 
 
 3) /**loadBalancerListener**
@@ -98,7 +101,7 @@ Actions:
 
 * R
 
-CD actions are not available here. Mapping gets created/removed by performing Add/RemoveLoadBalancerListener on a LB Config object
+CD actions are not available here. Mapping gets created/removed by performing Add/RemoveListener on a LB Config object
 
 5) /**loadBalancerTargets**
 
@@ -110,7 +113,7 @@ Actions:
 
 * R
 
-CD actions are not available here. Mapping get created/removed by performing Add/RemoveLoadBalancerTarget 
+CD actions are not available here. Mapping get created/removed by performing Add/RemoveTarget 
 
 6) /**loadBalancerHostMaps** 
 
@@ -121,7 +124,7 @@ Actions:
 
 * R
 
-CD actions are not available here. Mapping get created/removed by performing Add/RemoveLoadBalancerHost
+CD actions are not available here. Mapping get created/removed by performing Add/RemoveHost
 
 
 
