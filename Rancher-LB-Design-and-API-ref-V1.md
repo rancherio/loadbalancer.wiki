@@ -60,7 +60,8 @@ Fields:
 * globalLoadBalancerPolicy
 
 Actions:
-* AddLoadBalancer/RemoveLoadBalancer
+* CRUD
+* addLoadBalancer/removeLoadBalancer
 
 
 2) /**loadBalancer**
@@ -72,8 +73,9 @@ Fields:
 
 Actions:
 * CRUD
-* Add/RemoveTarget
-* Add/RemoveHost
+* add/removeTarget
+* setTargets
+* add/removeHost
 
 
 3) /**loadBalancerListener**
@@ -91,6 +93,11 @@ Actions:
 * loadBalancerHealthCheck
 * loadBalancerPolicy
 
+Actions:
+* CRUD
+* add/removeListener
+* setListeners
+
 5) /**loadBalancerConfigListenerMaps**
 
 Fields:
@@ -98,10 +105,9 @@ Fields:
 * loadBalancerListener
 
 Actions: 
+* None
 
-* R
-
-CD actions are not available here. Mapping gets created/removed by performing Add/RemoveListener on a LB Config object
+CRUD actions are not available here. Mapping gets created/removed by performing add/removeListener, setListeners on an LB Config object
 
 5) /**loadBalancerTargets**
 
@@ -110,10 +116,9 @@ CD actions are not available here. Mapping gets created/removed by performing Ad
 * ipAddress (mutually exclusive with instanceId)
 
 Actions: 
+* None
 
-* R
-
-CD actions are not available here. Mapping get created/removed by performing Add/RemoveTarget 
+CRUD actions are not available here. Mapping get created/removed by performing add/removeTarget on a LB object
 
 6) /**loadBalancerHostMaps** 
 
@@ -122,9 +127,9 @@ CD actions are not available here. Mapping get created/removed by performing Add
 
 Actions: 
 
-* R
+* None
 
-CD actions are not available here. Mapping get created/removed by performing Add/RemoveHost
+CRUD actions are not available here. Mapping get created/removed by performing add/removeHost, setHosts on a LB object
 
 
 
