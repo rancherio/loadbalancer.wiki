@@ -9,10 +9,10 @@ Dictionary
 Major dev stages
 ----------------
 
-|Order|Task|Git commit id|
+|Order|Task|Github commit|
 ---------|------|---------------|--------------------------------------------------------------------------
-|1|Create DB and API targets (including API Authentication, Api Actions and Object States Transitions)|1d9b926eb4322456e67007116ad6bf3aa8318166
-|2|Attach Process logic to each State Transition|1d9b926eb4322456e67007116ad6bf3aa8318166
+|1|Create DB and API targets (including API Authentication, Api Actions and Object States Transitions)|[LB schema, API and process logic](https://github.com/alena1108/cattle/commit/1d9b926eb4322456e67007116ad6bf3aa8318166)
+|2|Attach Process logic to each State Transition|[LB schema, API and process logic](https://github.com/alena1108/cattle/commit/1d9b926eb4322456e67007116ad6bf3aa8318166)
 |3|LB-instance deployment, cattle server logic|
 |3.1|add HA proxy software to the Image (the same image will be shared by rancher-agent, network-instance and haProxy-instance)|
 |3.2|LB-instance deployment logic|
